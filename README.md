@@ -1,7 +1,7 @@
 # K3-Projektinlamning
 
 **Skapad:** `📆 2026-12-02`\
-**Avslutad:**\
+**Avslutad:** `📆 2027-02-02`\
 **Utvecklad av:**
 [`etc-ludwig`](https://github.com/etc-ludwig) 
 [`Jaktlund96`](https://github.com/Jaktlund96) 
@@ -13,6 +13,21 @@
 > README är under konstruktion. Ingen engelsk README finns ännu.
 
 <!-- ## Innehållsförteckning -->
+
+## Logg
+**Vad fungerar faktiskt idag och hur kontrollerades det?**
+- C#-klass, koden byggs och har testats med testobjekt. 
+- Instanser av objekt skapade och en beskrivning skrivs ut i terminalen.
+
+**Vad är påbörjat men inte klart? Vilka hinder eller beslut återstår?**
+- ER-modellen är inte klar. v1 är klart.
+
+**Vilket är nästa lilla steg mot färdiga produkten?**
+- Fortsätta bygga på ER-modellen.
+
+**Hur ska teamet under kursen se till att **alla** bidrar till C#-kod, tester, en egen red–green–refactor-cykel och mänsklig kodgranskning?**
+- Vi röstar och för en dialog kring vem som tar vad. 
+- Vi roterar också språken vi sitter i, så alla får göra lite av allt.
 
 ## Projektets syfte och målgrupp
 En förening behöver en katalog över utrustning och ett sätt att ta emot låneförfrågningar.
