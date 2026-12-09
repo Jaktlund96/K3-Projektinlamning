@@ -21,6 +21,8 @@ namespace Resurskollen
             ProductName = productName;
             Category = category;            
             Size = size;
-        }        
+        }
+        //Property with null handling
+        public string DisplaySize => string.IsNullOrWhiteSpace(Size) ? ("storlek saknas") : $"Storlek: {Size.Trim()}";
     }
 }
