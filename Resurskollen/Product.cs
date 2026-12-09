@@ -23,6 +23,13 @@ namespace Resurskollen
             Size = size;
         }
         //Property with null handling
-        public string DisplaySize => string.IsNullOrWhiteSpace(Size) ? ("storlek saknas") : $"Storlek: {Size.Trim()}";
+        public string DisplaySize => string.IsNullOrWhiteSpace(Size) ? ("(storlek saknas)") : $"{Size.Trim()}";
+
+        //Method Show details
+        public string ShowDetails()
+        {
+            return $"Produkt ID: {ProductId}\nKategori: {Category}\nFöremål: {ProductName}\nStorlek: {DisplaySize}";
+
+        }
     }
 }
