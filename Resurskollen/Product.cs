@@ -8,7 +8,6 @@ namespace Resurskollen
     {
 
         //Properties
-
         public int ProductId { get; }
         public string Category { get; }        
         public string ProductName { get; }
