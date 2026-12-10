@@ -10,10 +10,30 @@ class Program
             new Product(2, "Skyddsutrustning", "Hjälm2", "56")
         };
 
-        foreach (Product product in products)
+        //foreach (Product product in products)
+        //{
+        //    Console.WriteLine(product.ShowDetails());
+        //}
+        
+        Dictionary<int, Product> productsById = new Dictionary<int, Product>();
+        foreach(Product product in products)
         {
-            Console.WriteLine(product.ShowDetails());
+            bool added = productsById.TryAdd(product.ProductId, product);
+            if (!added)
+            {
+                Console.WriteLine($"Dubbelt produkt ID: {product.ProductId}");
+            }
         }
+        int existingProductId = 1;
+        if (productsById.TryGetValue(existingProductId, out Product? foundProduct))
+        {
+            Console.WriteLine($"Hittat: {foundProduct.ShowDetails()}");
+        }
+        else
+        {
+            Console.WriteLine($"Produkt med ID {existingProductId} hittades inte.");
+        }
+       
         
     }
 }
