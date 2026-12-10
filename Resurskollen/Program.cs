@@ -10,11 +10,11 @@ class Program
             new Product(2, "Skyddsutrustning", "Hjälm2", "56")
         };
 
-        //foreach (Product product in products)
-        //{
-        //    Console.WriteLine(product.ShowDetails());
-        //}
-        
+        foreach (Product product in products)
+        {
+            Console.WriteLine(product.ShowDetails());
+        }
+
         Dictionary<int, Product> productsById = new Dictionary<int, Product>();
         foreach(Product product in products)
         {
@@ -33,7 +33,12 @@ class Program
         {
             Console.WriteLine($"Produkt med ID {existingProductId} hittades inte.");
         }
-       
-        
+
+        HashSet<int> productIds = new HashSet<int>();
+        foreach (Product product in products)
+        {
+            productIds.Add(product.ProductId);
+        }
+        Console.WriteLine($"Antal produkter: {productIds.Count}");
     }
 }
