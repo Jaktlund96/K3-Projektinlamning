@@ -8,16 +8,16 @@ class Program
     {
         List<Product> products = new List<Product>
         {
-            new Product(1, "Skyddsutrustning", "Hjälm1", "53"),
-            new Product(2, "Skyddsutrustning", "Hjälm2", "53"),
-            new Product(3, "Snowboard", "Snowboardpjäxor", "43"),
-            new Product(4, "Skridskor", "Skridskor", "33"),
-            new Product(5, "Snowboard", "Snowboardhjälm", "M"),
-            new Product(6, "Ytterplagg", "Overall", "XS"),
-            new Product(7, "Ytterplagg", "Vinterskor", "40"),
-            new Product(8, "Ytterplagg", "Vantar", "M"),
-            new Product(9, "Snowboard", "Snowboardpjäxor", "43"),
-            new Product(10, "Snowboard", "Snowboardpjäxor", "42")
+            new Product(1, "Skyddsutrustning", "Hjälm1", "53", "Resurshubben"),
+            new Product(2, "Skyddsutrustning", "Hjälm2", "53", "Resurshubben"),
+            new Product(3, "Snowboard", "Snowboardpjäxor", "43", "Resurshubben"),
+            new Product(4, "Skridskor", "Skridskor", "33", "Resurshubben"),
+            new Product(5, "Snowboard", "Snowboardhjälm", "M", "Resurshubben"),
+            new Product(6, "Ytterplagg", "Overall", "XS", "Resurshubben"),
+            new Product(7, "Ytterplagg", "Vinterskor", "40", "Resurshubben"),
+            new Product(8, "Ytterplagg", "Vantar", "M", "Resurshubben"),
+            new Product(9, "Snowboard", "Snowboardpjäxor", "43", "Resurshubben"),
+            new Product(10, "Snowboard", "Snowboardpjäxor", "42", "Resurshubben")
         };
 
         foreach (Product product in products)
@@ -72,6 +72,9 @@ class Program
         {
             Console.WriteLine($"{group.Key}: {group.Count()}");
         }
+
+        //var result = products
+        //    .Where(product => )
     }
 
    
