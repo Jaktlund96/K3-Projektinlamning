@@ -1,4 +1,6 @@
-﻿namespace Resurskollen;
+﻿using System.Text.RegularExpressions;
+
+namespace Resurskollen;
 
 class Program
 {
@@ -7,7 +9,15 @@ class Program
         List<Product> products = new List<Product>
         {
             new Product(1, "Skyddsutrustning", "Hjälm1", "53"),
-            new Product(2, "Skyddsutrustning", "Hjälm2", "56")
+            new Product(2, "Skyddsutrustning", "Hjälm2", "53"),
+            new Product(3, "Snowboard", "Snowboardpjäxor", "43"),
+            new Product(4, "Skridskor", "Skridskor", "33"),
+            new Product(5, "Snowboard", "Snowboardhjälm", "M"),
+            new Product(6, "Ytterplagg", "Overall", "XS"),
+            new Product(7, "Ytterplagg", "Vinterskor", "40"),
+            new Product(8, "Ytterplagg", "Vantar", "M"),
+            new Product(9, "Snowboard", "Snowboardpjäxor", "43"),
+            new Product(10, "Snowboard", "Snowboardpjäxor", "42")
         };
 
         foreach (Product product in products)
@@ -40,5 +50,29 @@ class Program
             productIds.Add(product.ProductId);
         }
         Console.WriteLine($"Antal produkter: {productIds.Count}");
+
+        var productQuery = products
+            .Where(product => product.Category == "Ytterplagg")
+            .OrderBy(product => product.ProductId)
+            .Select(product => $"{product.ProductName} | {product.Category} | {product.Size}");
+
+        Console.WriteLine("Produkter tillhörande kategorin Ytterplagg:");
+        foreach(string line in productQuery)
+        {
+            Console.WriteLine(line);        //En resultatrad representerar en produkt inom kategorin
+        }
+
+        //Kunna filtrera olika produkter efter storlek för att se hur många som finns kvar att eventuellt hyra.
+        var productBySize = products
+            .Where(product => product.ProductName == "Snowboardpjäxor")
+            .GroupBy(product => product.Size);
+
+        Console.WriteLine($"Antal storlekar för vald produkt:");
+        foreach(var group in productBySize)
+        {
+            Console.WriteLine($"{group.Key}: {group.Count()}");
+        }
     }
+
+   
 }
