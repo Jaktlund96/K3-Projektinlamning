@@ -1,3 +1,22 @@
+## Daily Scrum – 16/12-26
+
+### Nya framsteg mot sprintmålet
+- Skapat en V1 för ER diagrammet.
+- Skapat en produktvision.
+- Vi har gjort en körbar C# prototyp med fiktiv data.
+### Arbete till nästa avstämning
+- Jobba vidare med C# prototypen.
+- Lägga till fler relevanta User stories.
+- Jobba vidare med LINQ och Lambda för sökning och filtrering.
+### Hinder eller risker
+- 2 sjuka i teamet.
+### Granskning, hjälp eller beslut som behövs
+- Finns en draft pull request uppe.
+### Förändring i planen eller tavlan
+- Behöver skapa nya kort för veckans uppdrag.
+
+---
+
 ## Daily Scrum – 09/12-26
 
 ### Nya framsteg mot sprintmålet
