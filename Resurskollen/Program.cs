@@ -58,7 +58,14 @@ class Program
             .Select(product => $"{product.ProductName} | {product.Category} | {product.Size}");
 
         Console.WriteLine("Produkter tillhörande kategorin Ytterplagg:");
-        foreach(string line in productQuery)
+
+        //Alternativ för att visa inga träffar
+        if (productQuery.Count() == 0)
+        {
+            Console.WriteLine("Inga träffar.");
+        }
+
+        foreach (string line in productQuery)
         {
             Console.WriteLine(line);        //En resultatrad representerar en produkt inom kategorin
         }
@@ -86,7 +93,8 @@ class Program
 
         SearchFunction(products, "Overall", "Ytterplagg");
 
-       static void SearchFunction(List<Product> products, string? searchTerm, string? categoryChoice)
+        // In progress metod för sökfunktion
+        static void SearchFunction(List<Product> products, string? searchTerm, string? categoryChoice)
         {
             IEnumerable<Product> searchQuery = products;
 
