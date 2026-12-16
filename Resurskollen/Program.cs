@@ -73,8 +73,15 @@ class Program
             Console.WriteLine($"{group.Key}: {group.Count()}");
         }
 
-        //var result = products
-        //    .Where(product => )
+        var result = products
+            .Where(product => product.Location == "Resurshubben" && product.Category == "Ytterplagg")
+            .Select(product => $"{product.ProductName} | {product.Category} | {product.Size} | {product.Location}")
+            .ToList();
+
+        foreach (string line in result)
+        {
+            Console.WriteLine(line);
+        }
     }
 
    
