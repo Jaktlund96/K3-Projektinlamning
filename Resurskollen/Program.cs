@@ -52,7 +52,7 @@ class Program
         Console.WriteLine($"Antal produkter: {productIds.Count}");
 
         var productQuery = products
-            .Where(product => product.Category == "Ytterplagg")
+            .Where(product => product.ProductName == "Overall" && product.Category == "Ytterplagg")
             .OrderBy(product => product.ProductId)
             .Select(product => $"{product.ProductName} | {product.Category} | {product.Size}");
 
