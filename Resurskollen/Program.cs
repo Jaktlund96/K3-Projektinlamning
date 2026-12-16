@@ -51,6 +51,7 @@ class Program
         }
         Console.WriteLine($"Antal produkter: {productIds.Count}");
 
+      
         var productQuery = products
             .Where(product => product.ProductName == "Overall" && product.Category == "Ytterplagg")
             .OrderBy(product => product.ProductId)
@@ -82,6 +83,25 @@ class Program
         {
             Console.WriteLine(line);
         }
+
+        SearchFunction(products, "Overall", "Ytterplagg");
+
+       static void SearchFunction(List<Product> products, string? searchTerm, string? categoryChoice)
+        {
+            IEnumerable<Product> searchQuery = products;
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+                {
+                searchQuery = searchQuery.Where(p => p.ProductName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase));
+                }
+            if (!string.IsNullOrWhiteSpace(categoryChoice))
+                {
+                searchQuery = searchQuery.Where(p => p.Category.Equals(categoryChoice, StringComparison.OrdinalIgnoreCase));
+                }
+
+            Console.WriteLine(searchQuery.ToString);
+        }
+        
     }
 
    
