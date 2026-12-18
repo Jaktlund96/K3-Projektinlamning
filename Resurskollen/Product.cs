@@ -15,7 +15,7 @@ namespace Resurskollen
         public string Location { get; }
 
         //Constructor
-        public Product(int productId, string category, string productName, string size, string location)
+        public Product(int productId, string productName, string category, string size, string location)
         {
             ProductId = productId;
             ProductName = productName;
