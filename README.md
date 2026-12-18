@@ -14,20 +14,21 @@
 
 <!-- ## Innehållsförteckning -->
 
-## Logg
-**Vad fungerar faktiskt idag och hur kontrollerades det?**
-- C#-klass, koden byggs och har testats med testobjekt. 
-- Instanser av objekt skapade och en beskrivning skrivs ut i terminalen.
+## Logg - 18/12-26
+**Vad fungerar faktiskt idag, och vad visade kontrollerna?**
+- Första versionen av sökfunktionen är färdig.
+- Kontrollerna visar att söka på endast produktnamn, endast kategori, endast storlek, alla tre argument, tomt "sökfält" som visar alla resultat, och en sökning med inga träffar (utskriftstester finns i `Program.cs`, Rad 94-106).
 
 **Vad är påbörjat men inte klart? Vilka hinder eller beslut återstår?**
-- ER-modellen är inte klar. v1 är klart.
+- En record, `ProductSummary`, som kan presentera all information utan att skicka hela objektet eller orelevant data. Koden är skriven men ej ännu pushat/implementerat.
 
-**Vilket är nästa lilla steg mot färdiga produkten?**
-- Fortsätta bygga på ER-modellen.
+**Vilket är nästa lilla steg mot katalog → detaljvy → formulär → servervalidering → databas → bekräftelse?**
+- Planera ut katalogens funktioner och fortsatt arbete enligt uppdragen.
 
-**Hur ska teamet under kursen se till att **alla** bidrar till C#-kod, tester, en egen red–green–refactor-cykel och mänsklig kodgranskning?**
-- Vi röstar och för en dialog kring vem som tar vad. 
-- Vi roterar också språken vi sitter i, så alla får göra lite av allt.
+**Hur ser teamet till att alla under kursen får spårbara bidrag till C#-kod, tester, en egen red–green–refactor-cykel och mänsklig kodgranskning?**
+- Vi turas om med vem som skriver kod och vem som granskar så alla har spårbara bidrag genom commit-historiken.
+
+---
 
 ## Projektets syfte och målgrupp
 En förening behöver en katalog över utrustning och ett sätt att ta emot låneförfrågningar.
@@ -55,7 +56,8 @@ Klicka på rubriken ovan för att se teamets Kanban-tavla.
 ```
 K3-Projektinlamning
     ├─── docs
+    │    └───Database-models
     └─── Resurskollen
 ```
 ---
-### [&#8593; Tillbaka till topp &#8593;](#)
+### [&#8593; Tillbaka till topp &#8593;](README.md#k3-projektinlamning)
