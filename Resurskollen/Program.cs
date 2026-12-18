@@ -91,10 +91,21 @@ class Program
             Console.WriteLine(line);
         }
 
+        //Test sökfunktion
         Console.WriteLine();
         SearchFunction(products, "Snowboardpjäxor", "", "");
+        Console.WriteLine();
+        SearchFunction(products, "", "Ytterplagg", "");
+        Console.WriteLine();
+        SearchFunction(products, "", "", "M");
+        Console.WriteLine();
+        SearchFunction(products, "Vantar", "Ytterplagg", "M");
+        Console.WriteLine();
+        SearchFunction(products, "", "", "");
+        Console.WriteLine();
+        SearchFunction(products, "ingen träff", "", "");
 
-        // In progress metod för sökfunktion
+        //Sökfunktion
         static void SearchFunction(List<Product> products, string? searchTerm, string? categoryChoice, string? size)
         {
             IEnumerable<Product> searchQuery = products;
@@ -115,19 +126,22 @@ class Program
             }
 
             var results = searchQuery
+                .OrderBy(product => product.Category)
+                .ThenBy(product => product.ProductName)
+                .ThenBy(product => product.Size)
                 .Select(product => $"{product.ProductName} | {product.Category} | {product.Size} | {product.Location}")
                 .ToList();
 
             if (results.Count() == 0)
             {
                 Console.WriteLine("Inga träffar hittades.");
-            } else
-            {
-                foreach (string line in results)
-                {
-                    Console.WriteLine(line);
-                }
             }
+
+            foreach (string line in results)
+            {
+                Console.WriteLine(line);
+            }
+            
         }
         
     }
