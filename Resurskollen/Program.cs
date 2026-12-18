@@ -8,16 +8,16 @@ class Program
     {
         List<Product> products = new List<Product>
         {
-            new Product(1, "Skyddsutrustning", "Hjälm1", "53", "Resurshubben"),
-            new Product(2, "Skyddsutrustning", "Hjälm2", "53", "Resurshubben"),
-            new Product(3, "Snowboard", "Snowboardpjäxor", "43", "Resurshubben"),
+            new Product(1, "Hjälm1", "Skyddsutrustning", "53", "Resurshubben"),
+            new Product(2, "Hjälm1", "Skyddsutrustning", "53", "Resurshubben"),
+            new Product(3, "Snowboardpjäxor", "Snowboard", "43", "Resurshubben"),
             new Product(4, "Skridskor", "Skridskor", "33", "Resurshubben"),
-            new Product(5, "Snowboard", "Snowboardhjälm", "M", "Resurshubben"),
-            new Product(6, "Ytterplagg", "Overall", "XS", "Resurshubben"),
-            new Product(7, "Ytterplagg", "Vinterskor", "40", "Resurshubben"),
-            new Product(8, "Ytterplagg", "Vantar", "M", "Resurshubben"),
-            new Product(9, "Snowboard", "Snowboardpjäxor", "43", "Resurshubben"),
-            new Product(10, "Snowboard", "Snowboardpjäxor", "42", "Resurshubben")
+            new Product(5, "Snowboardhjälm", "Snowboard", "M", "Resurshubben"),
+            new Product(6, "Overall", "Ytterplagg", "XS", "Resurshubben"),
+            new Product(7, "Vinterskor", "Ytterplagg", "40", "Resurshubben"),
+            new Product(8, "Vantar", "Ytterplagg", "M", "Resurshubben"),
+            new Product(9, "Snowboardpjäxor", "Snowboard", "43", "Resurshubben"),
+            new Product(10, "Snowboardpjäxor", "Snowboard", "42", "Resurshubben")
         };
 
         foreach (Product product in products)
@@ -91,26 +91,45 @@ class Program
             Console.WriteLine(line);
         }
 
-        SearchFunction(products, "Overall", "Ytterplagg");
+        Console.WriteLine();
+        SearchFunction(products, "Snowboardpjäxor", "", "");
 
         // In progress metod för sökfunktion
-        static void SearchFunction(List<Product> products, string? searchTerm, string? categoryChoice)
+        static void SearchFunction(List<Product> products, string? searchTerm, string? categoryChoice, string? size)
         {
             IEnumerable<Product> searchQuery = products;
 
             if (!string.IsNullOrWhiteSpace(searchTerm))
-                {
+            {
                 searchQuery = searchQuery.Where(p => p.ProductName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase));
-                }
-            if (!string.IsNullOrWhiteSpace(categoryChoice))
-                {
-                searchQuery = searchQuery.Where(p => p.Category.Equals(categoryChoice, StringComparison.OrdinalIgnoreCase));
-                }
+            }
 
-            Console.WriteLine(searchQuery.ToString);
+            if (!string.IsNullOrWhiteSpace(categoryChoice))
+            {
+                searchQuery = searchQuery.Where(p => p.Category.Equals(categoryChoice, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (!string.IsNullOrWhiteSpace(size))
+            {
+                searchQuery = searchQuery.Where(p => p.Size.Equals(size, StringComparison.OrdinalIgnoreCase));
+            }
+
+            var results = searchQuery
+                .Select(product => $"{product.ProductName} | {product.Category} | {product.Size} | {product.Location}")
+                .ToList();
+
+            if (results.Count() == 0)
+            {
+                Console.WriteLine("Inga träffar hittades.");
+            } else
+            {
+                foreach (string line in results)
+                {
+                    Console.WriteLine(line);
+                }
+            }
         }
         
     }
 
-   
 }
