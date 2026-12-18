@@ -8,16 +8,16 @@ class Program
     {
         List<Product> products = new List<Product>
         {
-            new Product(1, "Skyddsutrustning", "Hjälm1", "53"),
-            new Product(2, "Skyddsutrustning", "Hjälm2", "53"),
-            new Product(3, "Snowboard", "Snowboardpjäxor", "43"),
-            new Product(4, "Skridskor", "Skridskor", "33"),
-            new Product(5, "Snowboard", "Snowboardhjälm", "M"),
-            new Product(6, "Ytterplagg", "Overall", "XS"),
-            new Product(7, "Ytterplagg", "Vinterskor", "40"),
-            new Product(8, "Ytterplagg", "Vantar", "M"),
-            new Product(9, "Snowboard", "Snowboardpjäxor", "43"),
-            new Product(10, "Snowboard", "Snowboardpjäxor", "42")
+            new Product(1, "Hjälm1", "Skyddsutrustning", "53", "Resurshubben"),
+            new Product(2, "Hjälm1", "Skyddsutrustning", "53", "Resurshubben"),
+            new Product(3, "Snowboardpjäxor", "Snowboard", "43", "Resurshubben"),
+            new Product(4, "Skridskor", "Skridskor", "33", "Resurshubben"),
+            new Product(5, "Snowboardhjälm", "Snowboard", "M", "Resurshubben"),
+            new Product(6, "Overall", "Ytterplagg", "XS", "Resurshubben"),
+            new Product(7, "Vinterskor", "Ytterplagg", "40", "Resurshubben"),
+            new Product(8, "Vantar", "Ytterplagg", "M", "Resurshubben"),
+            new Product(9, "Snowboardpjäxor", "Snowboard", "43", "Resurshubben"),
+            new Product(10, "Snowboardpjäxor", "Snowboard", "42", "Resurshubben")
         };
 
         foreach (Product product in products)
@@ -51,13 +51,21 @@ class Program
         }
         Console.WriteLine($"Antal produkter: {productIds.Count}");
 
+      
         var productQuery = products
-            .Where(product => product.Category == "Ytterplagg")
+            .Where(product => product.ProductName == "Overall" && product.Category == "Ytterplagg")
             .OrderBy(product => product.ProductId)
             .Select(product => $"{product.ProductName} | {product.Category} | {product.Size}");
 
         Console.WriteLine("Produkter tillhörande kategorin Ytterplagg:");
-        foreach(string line in productQuery)
+
+        //Alternativ för att visa inga träffar
+        if (productQuery.Count() == 0)
+        {
+            Console.WriteLine("Inga träffar.");
+        }
+
+        foreach (string line in productQuery)
         {
             Console.WriteLine(line);        //En resultatrad representerar en produkt inom kategorin
         }
@@ -72,7 +80,70 @@ class Program
         {
             Console.WriteLine($"{group.Key}: {group.Count()}");
         }
+
+        var result = products
+            .Where(product => product.Location == "Resurshubben" && product.Category == "Ytterplagg")
+            .Select(product => $"{product.ProductName} | {product.Category} | {product.Size} | {product.Location}")
+            .ToList();
+
+        foreach (string line in result)
+        {
+            Console.WriteLine(line);
+        }
+
+        //Test sökfunktion
+        Console.WriteLine();
+        SearchFunction(products, "Snowboardpjäxor", "", "");
+        Console.WriteLine();
+        SearchFunction(products, "", "Ytterplagg", "");
+        Console.WriteLine();
+        SearchFunction(products, "", "", "M");
+        Console.WriteLine();
+        SearchFunction(products, "Vantar", "Ytterplagg", "M");
+        Console.WriteLine();
+        SearchFunction(products, "", "", "");
+        Console.WriteLine();
+        SearchFunction(products, "ingen träff", "", "");
+
+        //Sökfunktion
+        static void SearchFunction(List<Product> products, string? searchTerm, string? categoryChoice, string? size)
+        {
+            IEnumerable<Product> searchQuery = products;
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                searchQuery = searchQuery.Where(p => p.ProductName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (!string.IsNullOrWhiteSpace(categoryChoice))
+            {
+                searchQuery = searchQuery.Where(p => p.Category.Equals(categoryChoice, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (!string.IsNullOrWhiteSpace(size))
+            {
+                searchQuery = searchQuery.Where(p => p.Size.Equals(size, StringComparison.OrdinalIgnoreCase));
+            }
+
+            var results = searchQuery
+                .OrderBy(product => product.Category)
+                .ThenBy(product => product.ProductName)
+                .ThenBy(product => product.Size)
+                .Select(product => $"{product.ProductName} | {product.Category} | {product.Size} | {product.Location}")
+                .ToList();
+
+            if (results.Count() == 0)
+            {
+                Console.WriteLine("Inga träffar hittades.");
+            }
+
+            foreach (string line in results)
+            {
+                Console.WriteLine(line);
+            }
+            
+        }
+        
     }
 
-   
 }
